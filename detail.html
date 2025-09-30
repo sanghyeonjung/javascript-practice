@@ -1,0 +1,33 @@
+<main id="detail"></main>
+<script>
+  const data = [/* ...포켓몬 배열 (혹은 fetch로 PokeAPI에서 가져오기) ... */];
+
+  const params = new URLSearchParams(location.search);
+  const id = Number(params.get("id"));   // 예: detail.html?id=6
+  const pokemon = data[id - 1];
+
+  const $ = (sel) => document.querySelector(sel);
+  const detail = $("#detail");
+
+  if (!pokemon) {
+    detail.textContent = "포켓몬을 찾을 수 없습니다.";
+  } else {
+    detail.innerHTML = `
+      <article class="detail-card">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png" alt="${pokemon.name}">
+        <h2>${pokemon.name}</h2>
+        <ul>
+          <li>Height: ${pokemon.height}</li>
+          <li>Weight: ${pokemon.weight}</li>
+          <li>Types: ${pokemon.types.join(", ")}</li>
+          <li>Base Exp: ${pokemon["base-Experience"]}</li>
+          <li>HP: ${pokemon.hp}, ATK: ${pokemon.attack}, DEF: ${pokemon.defense}</li>
+          <li>SpA: ${pokemon["special-attack"]}, SpD: ${pokemon["special-defense"]}, SPD: ${pokemon.speed}</li>
+          <li>Abilities: ${pokemon.abilities.join(", ")}</li>
+        </ul>
+        <button id="back">← 목록으로</button>
+      </article>
+    `;
+    document.getElementById("back").onclick = () => history.back();
+  }
+</script>
